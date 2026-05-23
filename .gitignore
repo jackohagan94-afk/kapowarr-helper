@@ -1,0 +1,23 @@
+# Kapowarr CBL Import .gitignore
+
+# Generated data
+*.log
+mappings.json
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Cloned CBL repo
+CBL-ReadingLists/
+
+# Secrets
+.env
+
+# User config
+lists.json
+
+# OS junk
+.DS_Store
+Thumbs.db

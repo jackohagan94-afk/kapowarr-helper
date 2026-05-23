@@ -1,0 +1,19 @@
+{
+  "kapowarr": {
+    "url": "http://localhost:5656",
+    "api_key": "your-api-key-here"
+  },
+  "cbl_repo": {
+    "url": "https://github.com/DieselTech/CBL-ReadingLists.git",
+    "branch": "main",
+    "local_dir": "CBL-ReadingLists"
+  },
+  "import": {
+    "root_folder_id": 1,
+    "monitor": true,
+    "monitoring_scheme": "all",
+    "monitor_new_issues": true,
+    "auto_search": false,
+    "special_version": "auto"
+  }
+}

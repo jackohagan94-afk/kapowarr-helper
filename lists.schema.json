@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Kapowarr CBL Import Config",
+  "type": "object",
+  "properties": {
+    "kapowarr": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Base URL of the Kapowarr instance (e.g. http://localhost:5656)"
+        },
+        "api_key": {
+          "type": "string",
+          "description": "Kapowarr API key (found in Settings > General, or via POST /api/auth)"
+        }
+      },
+      "required": ["url", "api_key"],
+      "additionalProperties": false
+    },
+    "cbl_repo": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Git URL of the CBL reading lists repository"
+        },
+        "branch": {
+          "type": "string",
+          "default": "main",
+          "description": "Branch to clone"
+        },
+        "local_dir": {
+          "type": "string",
+          "default": "CBL-ReadingLists",
+          "description": "Local directory for the cloned repo"
+        }
+      },
+      "required": ["url"],
+      "additionalProperties": false
+    },
+    "import": {
+      "type": "object",
+      "properties": {
+        "root_folder_id": {
+          "type": "integer",
+          "default": 1,
+          "description": "Kapowarr root folder ID to add volumes into"
+        },
+        "monitor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Monitor the added volumes"
+        },
+        "monitoring_scheme": {
+          "type": "string",
+          "enum": ["all", "missing", "none"],
+          "default": "all",
+          "description": "Which issues to monitor: all, missing, or none"
+        },
+        "monitor_new_issues": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-monitor newly released issues"
+        },
+        "auto_search": {
+          "type": "boolean",
+          "default": false,
+          "description": "Trigger automatic search after adding volume"
+        },
+        "special_version": {
+          "type": "string",
+          "enum": ["auto", "tpb", "one-shot", "hard-cover", "omnibus", null],
+          "default": "auto",
+          "description": "Volume special version type, or 'auto' to let Kapowarr detect"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["kapowarr", "cbl_repo"],
+  "additionalProperties": false
+}
